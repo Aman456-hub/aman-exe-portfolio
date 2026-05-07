@@ -1,0 +1,84 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --grid: rgba(0, 240, 255, 0.09);
+  --glass: rgba(8, 18, 34, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #02030a;
+  scroll-behavior: auto;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(0, 240, 255, 0.16), transparent 32rem),
+    radial-gradient(circle at 88% 24%, rgba(255, 95, 31, 0.13), transparent 28rem),
+    radial-gradient(circle at 50% 85%, rgba(124, 255, 212, 0.08), transparent 34rem),
+    #02030a;
+  color: #f3fbff;
+}
+
+::selection {
+  background: rgba(0, 240, 255, 0.3);
+  color: white;
+}
+
+.holo-panel {
+  border: 1px solid rgba(124, 255, 212, 0.24);
+  background: linear-gradient(135deg, rgba(7, 18, 36, 0.72), rgba(2, 3, 10, 0.42));
+  box-shadow: 0 0 55px rgba(0, 240, 255, 0.12), inset 0 0 40px rgba(124, 255, 212, 0.05);
+  backdrop-filter: blur(22px);
+}
+
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px);
+  mix-blend-mode: overlay;
+  opacity: .35;
+}
+
+.cyber-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, black, transparent 72%);
+}
+
+.text-holo {
+  color: transparent;
+  background: linear-gradient(90deg, #ffffff, #00f0ff, #7cffd4, #ffffff);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+}
+
+.orbit-ring {
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
